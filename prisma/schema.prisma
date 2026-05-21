@@ -1,0 +1,51 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  sku       String
+  category  String
+  price     Int
+  stock     Int
+  image     String?  @db.Text
+  createdAt DateTime @default(now())
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  points    Int      @default(0)
+  joinedAt  DateTime @default(now())
+}
+
+model Transaction {
+  id            String   @id @default(cuid())
+  invoice       String
+  customerName  String
+  items         Int
+  total         Int
+  paymentMethod String
+  status        String
+  date          DateTime @default(now())
+}
+
+model Employee {
+  id         String   @id @default(cuid())
+  name       String
+  position   String
+  department String
+  email      String
+  phone      String
+  photo      String?  @db.Text
+  documents  Json?
+  joinedAt   DateTime @default(now())
+}
